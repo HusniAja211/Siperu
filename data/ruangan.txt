@@ -1,0 +1,20 @@
+RUANG-201|Dewi Sartika|40|2026-12-01|8|10|1|-
+RUANG-201|Dewi Sartika|40|2026-12-01|10|12|1|-
+RUANG-202|Dewi Sartika|40|2026-12-01|8|10|0|Matematika Diskrit
+RUANG-203|Dewi Sartika|40|2026-12-01|10|12|1|-
+RUANG-301|Dewi Sartika|45|2026-12-01|8|11|0|Sistem Basis Data
+RUANG-302|Dewi Sartika|45|2026-12-01|13|15|1|-
+RUANG-303|Dewi Sartika|45|2026-12-01|13|16|1|-
+RUANG-401|Dewi Sartika|50|2026-12-01|9|11|0|Logika Digital
+RUANG-402|Dewi Sartika|50|2026-12-01|13|15|1|-
+RUANG-403|Dewi Sartika|50|2026-12-01|15|17|1|-
+FIKLAB-201|Ki Hajar Dewantara|35|2026-12-01|8|11|0|Praktikum Daspro
+FIKLAB-202|Ki Hajar Dewantara|35|2026-12-01|10|12|1|-
+FIKLAB-203|Ki Hajar Dewantara|35|2026-12-01|13|15|1|-
+FIKLAB-301|Ki Hajar Dewantara|40|2026-12-01|8|10|1|-
+FIKLAB-301|Ki Hajar Dewantara|40|2026-12-01|13|15|1|-
+FIKLAB-302|Ki Hajar Dewantara|40|2026-12-01|9|12|0|Praktikum Jarkom
+FIKLAB-303|Ki Hajar Dewantara|40|2026-12-01|13|16|1|-
+FIKLAB-401|Ki Hajar Dewantara|30|2026-12-01|10|12|0|Praktikum Web
+FIKLAB-402|Ki Hajar Dewantara|30|2026-12-01|13|15|1|-
+FIKLAB-403|Ki Hajar Dewantara|30|2026-12-01|15|18|1|-
