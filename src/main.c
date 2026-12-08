@@ -202,7 +202,6 @@ void tampilkanSemuaJadwal(void) {
 void ajukanPeminjaman(void) {
     tampilkanSemuaJadwal();
     if (jumlahData == 0) return;
-
     int nomor;
     printf("\nPilih nomor slot yang ingin dipinjam (1-%d): ", jumlahData);
     if (scanf("%d", &nomor) != 1 || nomor < 1 || nomor > jumlahData) {
@@ -210,28 +209,30 @@ void ajukanPeminjaman(void) {
         printf("Nomor slot tidak valid.\n");
         return;
     }
-
     int idx = nomor - 1;
     if (daftarRuangan[idx].status == 0) {
         printf("Gagal! Ruangan %s sudah terpakai (%s).\n",
                daftarRuangan[idx].kodeRuangan, daftarRuangan[idx].keterangan);
         return;
     }
-
     bersihkanInput();
     printf("Masukkan nama kegiatan: ");
-    fgets(daftarRuangan[idx].keterangan, sizeof(daftarRuangan[idx].keterangan), stdin);
-
-    /* Menghapus karakter Enter '\n' di akhir teks hasil fgets */
+    fgets(daftarRuangan[idx].keterangan,
+        sizeof(daftarRuangan[idx].keterangan), stdin);
     int panjang = (int)strlen(daftarRuangan[idx].keterangan);
-    if (panjang > 0 && daftarRuangan[idx].keterangan[panjang - 1] == '\n') {
+    if (panjang > 0 &&
+        daftarRuangan[idx].keterangan[panjang - 1] == '\n') {
         daftarRuangan[idx].keterangan[panjang - 1] = '\0';
     }
-
+    /* Validasi nama kegiatan */
+    if (strlen(daftarRuangan[idx].keterangan) == 0) {
+        printf("Error: Nama kegiatan tidak boleh kosong.\n");
+        return;
+    }
     daftarRuangan[idx].status = 0;
     simpanDataKeFile();
     printf("Berhasil! Peminjaman ruangan %s telah disimpan.\n",
-           daftarRuangan[idx].kodeRuangan);
+        daftarRuangan[idx].kodeRuangan);
 }
 
 int main(void) {
@@ -306,8 +307,12 @@ int main(void) {
                         printf("Kapasitas Minimal    : ");
                         scanf("%d", &minKapasitas);
 
-                        if (cariSelesai <= cariMulai) {
-                            printf("Error: Jam selesai harus lebih besar dari jam mulai.\n");
+                        if (cariMulai < 0 || cariMulai >= 24 ||
+                            cariSelesai <= 0 || cariSelesai > 24 ||
+                            cariSelesai <= cariMulai) {
+
+                            printf("Error: Rentang jam tidak valid.\n");
+                            printf("Jam mulai harus 0-24 dan jam selesai 0-24.\n");
                         } else {
                             cariRuanganTersediaLinear(daftarRuangan, jumlahData,
                                                       cariTanggal, cariMulai,
@@ -377,3 +382,4 @@ int main(void) {
 
     return 0;
 }
+
